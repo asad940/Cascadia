@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="cascadia" default="jar">
+	<path id="classpath">
+		<fileset dir="lib">
+			<include name="*.jar" />
+		</fileset>
+	</path>
+
+	<property name="src" value="src" />
+	<property name="bin" value="bin" />
+	<property name="javadoc" value="doc/api" />
+	<property name="jar" value="cascadia.jar" />
+
+	<target name="compile">
+        <javac includeantruntime="false" srcdir="${src}" destdir="${bin}" classpathref="classpath" fork="true">
+            <compilerarg value="--enable-preview" />
+            <compilerarg value="--release" />
+            <compilerarg value="23" /> 
+        </javac>
+    </target>
+
+
+	<target name="jar" depends="compile">
+		<manifest file="MANIFEST.MF">
+			<attribute name="Version" value="1.0" />
+			<attribute name="Main-Class" value="fr.uge.project.main.Main" />
+		</manifest>
+		<jar destfile="${jar}" basedir="${bin}" manifest="MANIFEST.MF">
+			<zipfileset src="lib/zen-6.0.jar" />
+			<fileset dir="${src}">
+				<include name="image/*" />
+                <include name="sounds/*" />
+                <include name="text_style/*" />
+			</fileset>
+		</jar>
+	</target>
+
+	<target name="javadoc">
+    <javadoc destdir="${javadoc}" sourcepath="${src}" classpathref="classpath" access="private">
+        <fileset dir="${src}">
+            <include name="**/*.java" />
+        </fileset>
+        <arg value="--enable-preview" />
+        <arg value="--release" />
+        <arg value="23" /> 
+    </javadoc>
+</target>
+
+
+
+
+	<target name="clean">
+		<delete includeEmptyDirs="true" dir="${bin}" />
+		<mkdir dir="${bin}" />
+		<delete includeEmptyDirs="true" dir="${javadoc}" />
+		<delete file="MANIFEST.MF" />
+	</target>
+
+</project>

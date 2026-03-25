@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"fr.uge.project.cascadia"},{"l":"fr.uge.project.graphic"},{"l":"fr.uge.project.hexagon"},{"l":"fr.uge.project.main"}];updateSearchResults();

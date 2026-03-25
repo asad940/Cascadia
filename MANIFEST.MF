@@ -1,0 +1,7 @@
+Manifest-Version: 1.0
+Ant-Version: Apache Ant 1.10.9
+Created-By: 23+37-2369 (Oracle Corporation)
+Version: 1.0
+Main-Class: fr.uge.project.main.Main
+Class-Path: lib/zen-6.0.jar
+
